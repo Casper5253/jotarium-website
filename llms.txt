@@ -1,0 +1,16 @@
+# Jotarium
+
+> Jotarium is a to-do and project tool first, and a fantasy creature-collection game second. It runs on your own computer. It is free to download and play, closed-source software, with no account and no telemetry.
+
+## Facts
+
+- Platforms: Windows x64, macOS Apple silicon, and macOS Intel. The Mac build needs macOS 15 (Sequoia) or later.
+- Save: your save lives locally. It is a single SQLite save.
+- Sync: Jotarium has no cloud sync.
+- Update check: the only thing it fetches is a small file once a day to tell you when a new version is out.
+
+## Pages
+
+- [Home](https://jotarium.com/): product overview, download links and FAQ.
+- [Getting started](https://jotarium.com/guide/): install and usage guide.
+- [Approved facts](https://jotarium.com/facts.json): the factual claims the site may make.

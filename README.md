@@ -12,6 +12,10 @@ Static landing page for [Jotarium](https://jotarium.com), served by GitHub Pages
 
 `--skip-remote-check` exists for offline tests only. Never use it for a real switch.
 
+## Facts and FAQ
+
+`facts.json` lists the factual claims the site may make. The facts test checks the HTML pages and `llms.txt` against it, and checks that the visible FAQ matches the FAQPage JSON-LD.
+
 ## Tests
 
-	node --test tests/set-release.test.mjs
+	node --test "tests/*.test.mjs"

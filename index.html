@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Jotarium: your work, with a little wonder around the edges</title>
-  <meta name="description" content="Jotarium is a to-do and project tool first, and a fantasy creature-collection game second. It runs entirely on your own computer.">
+  <meta name="description" content="Jotarium is a to-do and project tool first, and a fantasy creature-collection game second. It runs on your own computer.">
   <link rel="icon" type="image/png" href="assets/img/emblem.png?v=1.0.0">
   <link rel="apple-touch-icon" href="assets/img/emblem.png?v=1.0.0">
   <link rel="stylesheet" href="assets/css/site.css?v=1.0.0">
@@ -16,6 +16,70 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is Jotarium free?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Jotarium is free to download and play. It is closed-source software."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is Jotarium open source?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Jotarium is closed-source software."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does Jotarium need an account?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Jotarium needs no account. It runs on your own computer."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does Jotarium send my data anywhere?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Jotarium has no telemetry and needs no account. It runs on your own computer. The only thing it fetches is a small file once a day to tell you when a new version is out."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does Jotarium use cloud sync?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Jotarium has no cloud sync. Your save lives locally."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Where is my save stored?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Your save lives locally. It is a single SQLite save you can back up, export and import."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which platforms does Jotarium run on?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Jotarium is available for Windows x64, macOS Apple silicon, and macOS Intel. The Mac build needs macOS 15 (Sequoia) or later."
+        }
+      }
+    ]
+  }
+  </script>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/fraunces-latin-700-normal.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/dm-sans-latin-400-normal.woff2" crossorigin>
 </head>
@@ -32,6 +96,7 @@
         <a href="#agents">Agents</a>
         <a href="#notice-board">Notice Board</a>
         <a href="#companions">Companions</a>
+        <a href="#faq">FAQ</a>
         <a href="#download">Download</a>
       </nav>
     </div>
@@ -231,6 +296,43 @@
       </div>
     </section>
 
+    <section id="faq" class="alt">
+      <div class="wrap">
+        <p class="eyebrow">Questions</p>
+        <h2>Questions people ask</h2>
+        <div class="facts faq-list">
+          <article class="fact faq-item">
+            <h3>Is Jotarium free?</h3>
+            <p>Yes. Jotarium is free to download and play. It is closed-source software.</p>
+          </article>
+          <article class="fact faq-item">
+            <h3>Is Jotarium open source?</h3>
+            <p>No. Jotarium is closed-source software.</p>
+          </article>
+          <article class="fact faq-item">
+            <h3>Does Jotarium need an account?</h3>
+            <p>No. Jotarium needs no account. It runs on your own computer.</p>
+          </article>
+          <article class="fact faq-item">
+            <h3>Does Jotarium send my data anywhere?</h3>
+            <p>Jotarium has no telemetry and needs no account. It runs on your own computer. The only thing it fetches is a small file once a day to tell you when a new version is out.</p>
+          </article>
+          <article class="fact faq-item">
+            <h3>Does Jotarium use cloud sync?</h3>
+            <p>No. Jotarium has no cloud sync. Your save lives locally.</p>
+          </article>
+          <article class="fact faq-item">
+            <h3>Where is my save stored?</h3>
+            <p>Your save lives locally. It is a single SQLite save you can back up, export and import.</p>
+          </article>
+          <article class="fact faq-item">
+            <h3>Which platforms does Jotarium run on?</h3>
+            <p>Jotarium is available for Windows x64, macOS Apple silicon, and macOS Intel. The Mac build needs macOS 15 (Sequoia) or later.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section id="download" class="download" data-release="released" data-version="1.0.0">
       <div class="wrap">
         <p class="eyebrow">Download</p>
@@ -291,7 +393,7 @@
         <div class="dl-why">
           <h3>Why your computer warns you</h3>
           <p>Windows and macOS warn about any app whose maker hasn't bought a code-signing certificate. Jotarium is made by one person and 1.0 isn't signed, so you'll see a warning the first time you open it. It means your computer doesn't recognise the publisher. It doesn't mean anything was found in the file.</p>
-          <p>What you can check yourself: the download comes straight from Jotarium's GitHub release page, and each file has a fingerprint and an independent virus scan from VirusTotal under <strong>Check the download</strong>. Jotarium runs entirely on your computer, with no account and no telemetry. The only thing it fetches is a small file once a day to tell you when a new version is out.</p>
+          <p>What you can check yourself: the download comes straight from Jotarium's GitHub release page, and each file has a fingerprint and an independent virus scan from VirusTotal under <strong>Check the download</strong>. Jotarium runs on your own computer, with no account and no telemetry. The only thing it fetches is a small file once a day to tell you when a new version is out.</p>
         </div>
         <div class="install-steps">
           <article>
@@ -313,7 +415,7 @@
         </div>
         <p class="dl-upgrade">Upgrading keeps your save. Backups are automatic.</p>
         <!-- release:end -->
-        <p class="badge-note">Free to download. No account needed. <a href="guide/">Getting started guide</a></p>
+        <p class="badge-note">Free to download and play. No account needed. <a href="guide/">Getting started guide</a></p>
         <div class="support">
           <h3>Support Jotarium</h3>
           <p>Jotarium is free to download and play. If it helps you, you can buy the maker a coffee on Ko-fi.</p>
