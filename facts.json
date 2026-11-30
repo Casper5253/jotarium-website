@@ -1,0 +1,15 @@
+{
+  "free": "free to download and play",
+  "runs-locally": "runs on your own computer",
+  "closed-source": "closed-source software",
+  "no-account": "no account",
+  "no-telemetry": "no telemetry",
+  "platforms": "Windows x64, macOS Apple silicon, and macOS Intel; the Mac build needs macOS 15 (Sequoia) or later",
+  "update-check": "the only thing it fetches is a small file once a day to tell you when a new version is out",
+  "local-save": "save lives locally",
+  "save-format": "single SQLite save",
+  "save-tools": "back up, export and import",
+  "no-cloud-sync": "no cloud sync",
+  "no-ads": "no ads",
+  "no-trackers": "no trackers"
+}

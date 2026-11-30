@@ -337,6 +337,7 @@ section.alt { background: var(--rail); border-block: 1px solid var(--line); }
 .phone-shot { max-width: 320px; justify-self: center; }
 .fact h3 { font-size: 1rem; margin-bottom: .3rem; }
 .fact p { font-size: .92rem; color: var(--text-muted); margin: 0; }
+.faq-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
 /* Download */
 
@@ -539,7 +540,7 @@ html.js .reveal.in { opacity: 1; transform: none; }
   .split.flip .shot { order: 0; }
   .hero-art { min-height: 220px; }
   .site-nav { gap: .9rem; }
-  .download-grid, .install-steps { grid-template-columns: 1fr; }
+  .download-grid, .install-steps, .faq-list { grid-template-columns: 1fr; }
   .guide-layout { grid-template-columns: 1fr; }
   .toc { position: static; }
 }

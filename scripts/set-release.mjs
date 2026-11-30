@@ -160,7 +160,7 @@ ${cards}
         <div class="dl-why">
           <h3>Why your computer warns you</h3>
           <p>Windows and macOS warn about any app whose maker hasn't bought a code-signing certificate. Jotarium is made by one person and 1.0 isn't signed, so you'll see a warning the first time you open it. It means your computer doesn't recognise the publisher. It doesn't mean anything was found in the file.</p>
-          <p>What you can check yourself: the download comes straight from Jotarium's GitHub release page, and each file has a fingerprint and an independent virus scan from VirusTotal under <strong>Check the download</strong>. Jotarium runs entirely on your computer, with no account and no telemetry. The only thing it fetches is a small file once a day to tell you when a new version is out.</p>
+          <p>What you can check yourself: the download comes straight from Jotarium's GitHub release page, and each file has a fingerprint and an independent virus scan from VirusTotal under <strong>Check the download</strong>. Jotarium runs on your own computer, with no account and no telemetry. The only thing it fetches is a small file once a day to tell you when a new version is out.</p>
         </div>
         <div class="install-steps">
           <article>
