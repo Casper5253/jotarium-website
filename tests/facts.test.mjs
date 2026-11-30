@@ -58,7 +58,8 @@ function visibleCopy(html) {
     .replace(/<script\b[\s\S]*?<\/script>/gi, ' ')
     .replace(/<style\b[\s\S]*?<\/style>/gi, ' ')
     .replace(/<!--[\s\S]*?-->/g, ' ')
-    .replace(/<head\b[\s\S]*?<\/head>/gi, ' ');
+    .replace(/<head\b[\s\S]*?<\/head>/gi, ' ')
+    .replace(/\s+/g, ' ');
   const blockTag = '(?:p|div|section|article|li|h[1-6]|figcaption|summary|dt|dd|td|th|tr|ol|ul|nav|footer|header|main|figure|details|blockquote|br)';
   text = text
     .replace(new RegExp(`</?${blockTag}\\b[^>]*>`, 'gi'), '\n')
@@ -142,11 +143,6 @@ const SIMPLE_RULES = [
     facts: ['no-ads'],
   },
   {
-    topic: 'cloud sync',
-    trigger: /\bcloud sync\b/,
-    facts: ['no-cloud-sync'],
-  },
-  {
     topic: 'local operation',
     trigger: /\bruns(?: entirely)? on your(?: own)? computer\b|\bdoes not run locally\b|\bdoesn t run locally\b|\bnot run locally\b/,
     facts: ['runs-locally'],
@@ -157,21 +153,23 @@ const SIMPLE_RULES = [
     facts: ['local-save', 'save-format'],
   },
   {
-    topic: 'remote storage',
-    trigger: /\b(?:save|data|work)\b.*\bcloud\b|\bcloud\b.*\b(?:save|data|work)\b|\bruns? (?:in|on) the cloud\b/,
-    facts: ['local-save', 'no-cloud-sync', 'runs-locally'],
-  },
-  {
-    topic: 'data movement',
-    trigger: /\b(?:sends?|uploads?|sells|shares|collects)\b.*\b(?:data|save)\b|\b(?:data|save)\b.*\b(?:sent|uploaded|sold|shared|collected)\b|\bdata anywhere\b/,
-    facts: ['no-telemetry', 'update-check', 'runs-locally'],
-  },
-  {
     topic: 'update check',
     trigger: /\bfetches\b|\bnew version is out\b|\bsmall file once a day\b/,
     facts: ['update-check'],
   },
 ];
+
+const MOVEMENT_VERB = /\b(?:sends?|sending|sent|shares?|shar(?:ed|ing)|sells?|selling|sold|forward(?:s|ed|ing)?)\b/;
+const MOVEMENT_CONTEXT = /\b(?:jotarium|data|saves?|work|tasks?|projects?|items?|notes?|records?|files?|cloud|servers?|remote|third part(?:y|ies)|off (?:your|the) (?:computer|machine|device))\b/;
+const MOVEMENT_CLAIM = /\b(?:upload|mirror)(?:s|ed|ing)?\b|\bsync(?:s|ed|ing|hroni[sz](?:e[sd]?|ing|ation))?\b|\btransfer(?:s|red|ring)?\b|\btransmit(?:s|ted|ting)?\b|\bdata anywhere\b/;
+const REMOTE_STORAGE = /\b(?:saves?|data|work)\b.*\bcloud\b|\bcloud\b.*\b(?:saves?|data|work)\b|\bruns? (?:in|on) the cloud\b|\bstor(?:e[sd]?|ing)\b.*\b(?:cloud|servers?|remote)\b/;
+const DATA_COLLECTION = /\bcollect(?:s|ed|ing)?\b.*\b(?:data|saves?)\b|\b(?:data|saves?)\b.*\bcollected\b/;
+const APPROVED_MOVEMENT_STATEMENTS = new Set([
+  ...Object.values(facts),
+  `Jotarium has ${facts['no-cloud-sync']}`,
+  `Sync: Jotarium has ${facts['no-cloud-sync']}`,
+  `There is ${facts['no-account']}, ${facts['no-cloud-sync']} and ${facts['no-telemetry']}`,
+].map(canonical));
 
 const PLATFORM_CLAIM = /\bavailable (?:for|on)\b|\bruns? on\b|\bsupports?\b|\bdownload (?:the|for)\b|\bbuild (?:needs|for)\b|\bplatforms?\b/;
 const PLATFORM_TOKENS = ['linux', 'windows', 'macos', 'mac', 'android', 'ios', 'iphone', 'ipad', 'chromeos', 'chrome os'];
@@ -225,6 +223,13 @@ function platformViolations(statement) {
 function lintStatement(statement) {
   const source = canonical(statement);
   const violations = [];
+  const describesMovement = MOVEMENT_CLAIM.test(source)
+    || REMOTE_STORAGE.test(source)
+    || DATA_COLLECTION.test(source)
+    || (MOVEMENT_VERB.test(source) && MOVEMENT_CONTEXT.test(source));
+  if (describesMovement && !APPROVED_MOVEMENT_STATEMENTS.has(source)) {
+    violations.push('data movement: statement is not supported by facts.json');
+  }
   for (const rule of SIMPLE_RULES) {
     if (rule.trigger.test(source) && !supportsAnyFact(statement, rule.facts)) {
       violations.push(`${rule.topic}: statement is not supported by facts.json`);
@@ -235,13 +240,13 @@ function lintStatement(statement) {
 }
 
 function inlineText(fragment) {
-  return decodeEntities(fragment.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+  return visibleCopy(fragment).replace(/\s+/g, ' ').trim();
 }
 
 function visibleFaq(html) {
   const section = html.match(/<section\b[^>]*\bid=["']faq["'][^>]*>([\s\S]*?)<\/section>/i)?.[1] ?? '';
   const items = [];
-  const itemPattern = /<article\b[^>]*\bfaq-item\b[^>]*>[\s\S]*?<h3[^>]*>([\s\S]*?)<\/h3>[\s\S]*?<p[^>]*>([\s\S]*?)<\/p>[\s\S]*?<\/article>/gi;
+  const itemPattern = /<article\b[^>]*\bfaq-item\b[^>]*>\s*<h3\b[^>]*>([\s\S]*?)<\/h3>([\s\S]*?)<\/article>/gi;
   for (const match of section.matchAll(itemPattern)) {
     items.push({ question: inlineText(match[1]), answer: inlineText(match[2]) });
   }
@@ -302,6 +307,10 @@ test('the fact lint rejects unsupported fact-like claims', () => {
     'Jotarium stores your save in the cloud.',
     'Jotarium sells your data.',
     'Your data is sent to Jotarium servers.',
+    'Jotarium has no telemetry but uploads your save to a remote server.',
+    'Jotarium mirrors your projects to its servers every night.',
+    'Jotarium has no cloud sync but syncs your projects each night.',
+    'Jotarium runs on your own computer and sends your task titles off the device.',
     'Jotarium is a free trial.',
     'You need to sign up for Jotarium.',
     'Jotarium does not run locally.',
