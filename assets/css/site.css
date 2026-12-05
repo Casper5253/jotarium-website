@@ -142,8 +142,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   border-radius: 4px;
 }
 
-/* Header */
-
 .site-header {
   position: sticky;
   top: 0;
@@ -177,8 +175,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   font-weight: 500;
 }
 .site-nav a:hover { color: var(--gold); }
-
-/* Hero */
 
 .hero {
   position: relative;
@@ -255,8 +251,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   pointer-events: none;
 }
 
-/* Sections */
-
 section { padding: clamp(3rem, 7vw, 5rem) 0; }
 section.alt { background: var(--rail); border-block: 1px solid var(--line); }
 
@@ -299,8 +293,6 @@ section.alt { background: var(--rail); border-block: 1px solid var(--line); }
 .feature-list strong { color: var(--text); }
 .feature-list span { color: var(--text-muted); }
 
-/* Creature strip */
-
 .creature-row {
   display: flex;
   justify-content: center;
@@ -320,8 +312,6 @@ section.alt { background: var(--rail); border-block: 1px solid var(--line); }
 .creature-row figcaption { font-size: .8rem; color: var(--text-muted); margin-top: .5rem; }
 .creature-row figcaption b { display: block; color: var(--text); font-family: var(--display); font-weight: 600; font-size: .95rem; }
 
-/* Hearth facts */
-
 .facts {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -338,8 +328,6 @@ section.alt { background: var(--rail); border-block: 1px solid var(--line); }
 .fact h3 { font-size: 1rem; margin-bottom: .3rem; }
 .fact p { font-size: .92rem; color: var(--text-muted); margin: 0; }
 .faq-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-
-/* Download */
 
 .download {
   text-align: center;
@@ -426,8 +414,6 @@ section.alt { background: var(--rail); border-block: 1px solid var(--line); }
 .badge-note { font-size: .85rem; color: var(--text-muted); }
 .support { max-width: 42rem; margin: 2.5rem auto 0; }
 
-/* Guide */
-
 .guide-head { padding: clamp(2.5rem, 6vw, 4rem) 0 0; }
 .guide-head .lead {
   max-width: 44rem;
@@ -506,8 +492,6 @@ section.alt { background: var(--rail); border-block: 1px solid var(--line); }
   overflow-wrap: anywhere;
 }
 
-/* Footer */
-
 .site-footer {
   border-top: 1px solid var(--line);
   padding: 2rem 0 2.5rem;
@@ -525,15 +509,11 @@ section.alt { background: var(--rail); border-block: 1px solid var(--line); }
 .site-footer .foot-nav { margin-left: auto; display: flex; gap: 1.2rem; }
 .site-footer a { color: var(--text-muted); }
 
-/* Reveal */
-
 html.js .reveal { opacity: 0; transform: translateY(14px); transition: opacity .5s ease, transform .5s ease; }
 html.js .reveal.in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
   html.js .reveal { opacity: 1; transform: none; }
 }
-
-/* Small screens */
 
 @media (max-width: 840px) {
   .hero .wrap, .split { grid-template-columns: 1fr; }
